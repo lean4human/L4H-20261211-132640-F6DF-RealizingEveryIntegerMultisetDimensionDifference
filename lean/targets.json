@@ -24,6 +24,30 @@
           "value": "这道题询问图的两种有限多重集维数之差能否取遍所有正整数、负整数及零。"
         }
       },
+      "review": {
+        "boundary_cases": "The integer quantifier includes zero and both signs. Empty landmark sets are allowed, and the pairwise conditions continue to express resolution when the relevant object set has at most one element.",
+        "correspondence": {
+          "conclusion": "For the selected graph, the vertex minimum minus the edge minimum equals the prescribed integer, including positive and negative values and zero.",
+          "correspondence": "The vertex set is numbered by the finite ordinal of the graph's order. The two multiset maps implement the distance definitions. The two minima are witnessed explicitly and their cardinalities are cast to integers before subtraction.",
+          "definitions": "The preliminaries and the edge dimension section define shortest-path distance, one distance entry per landmark, distinct profiles throughout the relevant object set, and minimum resolving cardinality with an infinity convention.",
+          "hypotheses": "The witness graph is chosen for the given integer within the survey's finite simple graph setting. The preliminaries supply connectedness. A prescribed integer difference requires both dimensions to be finite.",
+          "reviewer": "site-review-KPvWzAhBneSUC3RaSn4pmm8om87bOCSTV0r9uDRY90s",
+          "scope": "The target formalizes the entirety of Problem Twenty-Two. Problem Twenty-One asks for classifications by comparison, and Problem Twenty-Four treats infinite edge dimension for the once-subdivided complete graph family.",
+          "source_statement": "Problem Twenty-Two in Section Seven, subsection Four, page twenty-seven, asks for a graph whose vertex multiset dimension minus its edge multiset dimension equals each prescribed integer."
+        },
+        "dependencies": "The target imports Mathlib and uses its simple graphs, connectedness, shortest-path distance, finite sets, multisets, injectivity and integer arithmetic. The graph-specific predicates are defined directly in the target.",
+        "domains": "The outer domain is every integer. The witness is a finite connected simple graph, and each landmark set ranges over all subsets of its vertex set.",
+        "evidence": {
+          "audit_sha256": "cb5d7a823a101a2f5d35dcea9b3a4716be39b8ea640c023e9a00e9e444861a27",
+          "owner_pull_request": 1,
+          "proposal_sha256": "58563cf496354088b2fe93dccb9726389db8664a43e752bb48353a545bcb8446"
+        },
+        "nonvacuity": "For each integer a connected graph and two actual resolving sets are required. The minimum conditions compare the bases to all competitors and the exact equality must hold for those minima.",
+        "preparer": "site-publication-670001963037252066586d68cbeadaf85df029b8",
+        "reviewer": "site-review-KPvWzAhBneSUC3RaSn4pmm8om87bOCSTV0r9uDRY90s",
+        "source_sha256": "0711ae2563580be348f9d363008fd324275ef593aaff0212f356d5e54b17f3dd",
+        "target_digest": "d8742cd709e4c93d556f8ed3eafcd23580e8bc779d37e5fbe5dbb79eb9c48a72"
+      },
       "source": {
         "authors": [
           "Mohammad Farhan",
@@ -37,7 +61,7 @@
         "revision": "670001963037252066586d68cbeadaf85df029b8",
         "sha256": "0711ae2563580be348f9d363008fd324275ef593aaff0212f356d5e54b17f3dd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d8742cd709e4c93d556f8ed3eafcd23580e8bc779d37e5fbe5dbb79eb9c48a72"
     }
   }
