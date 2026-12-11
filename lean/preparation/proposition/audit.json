@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The integer domain includes positive values, negative values and zero, with no fixed graph order imposed.",
+      "clause": "integer-and-graph",
+      "conclusion": "Every integer receives a witness graph subject to the ensuing resolving and difference obligations.",
+      "definitions": "A graph of finite order can be numbered by the corresponding finite ordinal, and SimpleGraph carries symmetric loopless adjacency.",
+      "dependencies": "This clause uses Mathlib finite ordinals and simple graphs together with Lean's integers and natural numbers.",
+      "hypotheses": "The order and graph vary freely, with connectedness required in the body of the same existential assertion.",
+      "nonvacuity": "The existential requires an actual graph for each integer, and the connectedness and basis conditions still apply to that graph.",
+      "quantifiers": "The universal integer comes before the existential order and graph, so each integer can have its own graph.",
+      "scope_and_credit": "This is the full quantifier order of the survey authors' Problem Twenty-Two, independently numbered in the open problem section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distance from a vertex to itself is zero. Connectedness guarantees reachable endpoints for all pairs and requires a nonempty vertex type.",
+      "clause": "connected-shortest-path-distance",
+      "conclusion": "The explicit connectedness conjunct places both bases and all distances on one connected finite graph.",
+      "definitions": "SimpleGraph distance gives shortest-path length between vertices. The same distance is used for both profiles.",
+      "dependencies": "Mathlib supplies SimpleGraph connectedness and distance. The two local profile predicates explicitly call the graph distance.",
+      "hypotheses": "The preliminaries assume a connected graph unless stated otherwise, and Problem Twenty-Two gives no exception.",
+      "nonvacuity": "Connectedness supplies genuine shortest-path distances throughout the witness graph, and the two bases remain required.",
+      "quantifiers": "Connectedness is required of the individual graph chosen for each integer, before the two bases are selected.",
+      "scope_and_credit": "The graph and distance conventions come from the survey's preliminaries on pages two and three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty set gives the empty multiset, and a landmark equal to the profiled vertex contributes zero.",
+      "clause": "vertex-profile",
+      "conclusion": "The multiset indexed by the landmarks in the manuscript is the multiset mapped in the Lean definition.",
+      "definitions": "Mapping the underlying landmark multiset records the vertex-to-landmark distance once per landmark and retains repeated distance values.",
+      "dependencies": "The profile uses the underlying multiset of a Mathlib finite set, its multiset map and the graph distance.",
+      "hypotheses": "The landmarks form a vertex subset of the same finite connected graph as the profiled vertex.",
+      "nonvacuity": "A profile retains its distance values and their multiplicities for each landmark set, with resolving comparisons imposed in the next condition.",
+      "quantifiers": "For each vertex and each landmark set, the profile takes one entry for every member of the set.",
+      "scope_and_credit": "The survey defines the vertex multiset representation on page three, crediting the earlier works cited there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton vertex sets satisfy the pairwise comparison automatically, and empty landmark sets fail for two or more vertices.",
+      "clause": "vertex-resolution",
+      "conclusion": "Distinct vertices have distinct multiset profiles exactly when the map in the target is injective.",
+      "definitions": "Injectivity of the distance multiset map says that equality of two profiles implies equality of their vertices.",
+      "dependencies": "The directly defined vertex predicate uses Function.Injective and the mapped distance multiset.",
+      "hypotheses": "The same candidate landmark set is used in both vertex profiles, and it can be any subset of the finite vertex set.",
+      "nonvacuity": "On any graph with two distinct vertices, a basis must distinguish them, with the distinctness obligation applying to all such pairs.",
+      "quantifiers": "Injectivity compares every pair of vertices in the graph, regardless of whether either vertex belongs to the landmark set.",
+      "scope_and_credit": "This is the ordinary vertex multiset resolving condition on page three, whose comparison includes vertices used as landmarks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Swapping endpoints preserves the profile. An endpoint landmark contributes zero, and equal distances from different landmarks are counted.",
+      "clause": "edge-profile",
+      "conclusion": "The resulting multiset agrees with the printed edge representation, with one entry for each landmark.",
+      "definitions": "The point-to-edge distance is the smaller of the two shortest-path vertex distances, and mapping preserves repeated entries.",
+      "dependencies": "The target combines the Mathlib graph distance with the natural-number minimum and multiset map.",
+      "hypotheses": "The minimum formula is symmetric in its endpoints, and the resolving predicate applies it to adjacent endpoint pairs.",
+      "nonvacuity": "For a nonempty landmark set the map supplies the actual endpoint distances and yields a multiset of the same cardinality as the set.",
+      "quantifiers": "For each actual edge and landmark set, every landmark contributes its minimum distance to the two endpoints.",
+      "scope_and_credit": "The survey defines the edge representation on page twenty and attributes the edge multiset concepts to its reference twenty-nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both orientations of one edge are allowed and identified. With zero or one edge the comparison is automatically satisfied.",
+      "clause": "edge-resolution",
+      "conclusion": "Equal profiles force equality of the unordered edges, equivalently distinct edges receive distinct profiles.",
+      "definitions": "Equality of unordered edges is expressed by equality of endpoints in either order, as required for simple undirected graphs.",
+      "dependencies": "The edge predicate uses SimpleGraph adjacency, the locally defined edge profile and equality in the vertex type.",
+      "hypotheses": "The two adjacency premises require both pairs to be edges, and the profiles are computed at a common landmark set.",
+      "nonvacuity": "Any two different actual edges impose a profile-separation condition on the candidate edge resolving set.",
+      "quantifiers": "The target quantifies over all four endpoints and applies the condition whenever both pairs are actual edges.",
+      "scope_and_credit": "The obligation agrees with the pairwise separation of all edges in the survey's definition on page twenty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A minimum can be zero when an empty landmark set resolves. Ties between different bases are permitted.",
+      "clause": "minimum-finite-bases",
+      "conclusion": "The cardinalities of the two witnessed minima equal the corresponding vertex and edge dimensions of the graph.",
+      "definitions": "The minimum is expressed by resolution at the basis itself and a cardinality bound against every resolving competitor.",
+      "dependencies": "Both local minimum conditions use Mathlib finite-set cardinality and its natural-number order.",
+      "hypotheses": "Finiteness of the graph makes every vertex subset representable by a finite set. The integer difference requires finite values for both dimensions.",
+      "nonvacuity": "Resolution of the selected basis is demanded as a conjunct, so the universal minimum comparison cannot succeed merely by absence of competitors.",
+      "quantifiers": "Each of the two bases is an existential finite set. Its bound ranges over every competing finite set that resolves in the corresponding sense.",
+      "scope_and_credit": "The two minimum and infinity conventions come from pages three and twenty. The graph in Problem Twenty-Two is in the finite-valued case of both conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal cardinalities give zero, and a smaller vertex minimum gives a negative integer without truncation.",
+      "clause": "signed-difference",
+      "conclusion": "The equality takes the vertex minimum first and subtracts the edge minimum, in the same order as the original question.",
+      "definitions": "Both basis cardinalities are finite natural numbers cast into the integers, where the subtraction is signed.",
+      "dependencies": "The target uses integer coercion, subtraction and equality directly, together with the locally defined minima.",
+      "hypotheses": "The surrounding conjuncts require actual minimum vertex and edge resolving sets for the same connected graph.",
+      "nonvacuity": "An exact equality at a prescribed integer remains an obligation after both minima have been selected.",
+      "quantifiers": "The equality is required for the universal integer and the two minimum bases of its existential graph.",
+      "scope_and_credit": "Problem Twenty-Two asks for each exact signed value. The survey's comparison examples supply particular values and its Problem Twenty-Four concerns an infinite edge dimension.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "58563cf496354088b2fe93dccb9726389db8664a43e752bb48353a545bcb8446",
+  "repository": "lean4human/L4H-20261211-132640-F6DF-RealizingEveryIntegerMultisetDimensionDifference",
+  "reviewer_operation": "site-review-KPvWzAhBneSUC3RaSn4pmm8om87bOCSTV0r9uDRY90s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The survey's page twenty-seven asks for each integer to be realized as the vertex multiset dimension minus the edge multiset dimension of a graph. The frozen statement retains that entire quantifier order and the signed equality. The graph domain follows the preliminaries on pages two and three and the survey's finite graph setting. The eight clauses connect both distance multisets, separation of all vertices and all unordered actual edges, existence and minimality of both resolving sets, and the signed equation to their exact Lean fragments. Each finite integer difference uses two finite dimensions, consistent with the absence-of-a-basis infinity conventions on pages three and twenty. The statement is Problem Twenty-Two in full.",
+  "source_digest": "0711ae2563580be348f9d363008fd324275ef593aaff0212f356d5e54b17f3dd",
+  "target_id": "proposition"
+}
