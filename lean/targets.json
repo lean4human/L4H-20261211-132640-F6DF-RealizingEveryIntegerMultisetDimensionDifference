@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-132640-F6DF-RealizingEveryIntegerMultisetDimensionDifference",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that for every integer $k$ there is a finite connected simple graph $G$ whose vertex multiset dimension $\\operatorname{dim}_m(G)$ and edge multiset dimension $\\operatorname{edim}_m(G)$ are both finite and satisfy\n\n$$\n\\operatorname{dim}_m(G)-\\operatorname{edim}_m(G)=k.\n$$",
+          "title": "Realizing every integer difference between vertex and edge multiset dimensions",
+          "value": "The question asks whether the difference of the two finite multiset dimensions can have any prescribed sign and magnitude, including zero."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $k$，都存在一张有限连通简单图 $G$，其顶点多重集维数 $\\operatorname{dim}_m(G)$ 与边多重集维数 $\\operatorname{edim}_m(G)$ 均有限，且满足\n\n$$\n\\operatorname{dim}_m(G)-\\operatorname{edim}_m(G)=k.\n$$",
+          "title": "实现顶点与边多重集维数之间的任意整数差",
+          "value": "这道题询问图的两种有限多重集维数之差能否取遍所有正整数、负整数及零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Farhan",
+          "Sandi Klavžar",
+          "Dorota Kuziak",
+          "Ismael G. Yero"
+        ],
+        "locator": "Section Seven, subsection Four, Problem Twenty-Two, page twenty-seven.",
+        "path": "README.md",
+        "prior_credit": "Mohammad Farhan, Sandi Klavžar, Dorota Kuziak, and Ismael G. Yero posed the integer realization question in their survey.",
+        "revision": "670001963037252066586d68cbeadaf85df029b8",
+        "sha256": "0711ae2563580be348f9d363008fd324275ef593aaff0212f356d5e54b17f3dd"
+      },
+      "state": "preparing",
+      "target_digest": "d8742cd709e4c93d556f8ed3eafcd23580e8bc779d37e5fbe5dbb79eb9c48a72"
+    }
+  }
 }
